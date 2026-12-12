@@ -85,6 +85,62 @@ o	Arduino 5V to Breadboard 5V Rail: Connect a wire from the Arduino 5V pin to th
   
 2.	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 ## PROGRAM
+
+#define tempPin A0
+#define fanPin 9
+
+float temperature;
+int sensorValue;
+int fanSpeed;
+
+void setup()
+{
+    pinMode(fanPin, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    sensorValue = analogRead(tempPin);
+
+    float voltage = sensorValue * (5.0 / 1023.0);
+
+    temperature = (voltage - 0.5) * 100.0;
+
+    if (temperature < 25)
+    {
+        fanSpeed = 0;
+    }
+    else if (temperature < 30)
+    {
+        fanSpeed = 100;
+    }
+    else if (temperature < 35)
+    {
+        fanSpeed = 180;
+    }
+    else
+    {
+        fanSpeed = 255;
+    }
+
+    analogWrite(fanPin, fanSpeed);
+
+    Serial.print("Temperature: ");
+    Serial.print(temperature);
+    Serial.println(" C");
+
+    Serial.print("Fan Speed (PWM): ");
+    Serial.println(fanSpeed);
+
+    delay(1000);
+}
+
 ## OUTPUT
+Temperature	    Fan speed
+Below 25°C	      OFF
+25–29°C	          Low
+30–34°C	        Medium
+35°C and above	 High
 ## RESULT:
 The temperature and humidity values are measured using DHT11/DHT22/TMP36 sensor with Arduino UNO Board/ESP-32 and Simulated using Tinker CAD.
